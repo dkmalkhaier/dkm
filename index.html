@@ -547,7 +547,10 @@ function renderDashboard(data) {
         <td>${rupiah(w.operational)}</td>
         <td>${rupiah(w.otherOut)}</td>
         <td class="negative">${rupiah(w.totalOut)}</td>
-        <td><strong>${rupiah(w.balance)}</strong></td>
+        <td><strong>${rupiah(
+  (Number(w.totalIn) || 0) -
+  (Number(w.totalOut) || 0)
+)}</strong></td>
       </tr>
     `).join('');
   }
