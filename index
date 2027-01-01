@@ -472,7 +472,7 @@ tfoot td {
 </div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbw4TCsIArd6t-jVm7IxKsmnp2oLz9xh4Eq6XYZN9KresbzbApp4u7LU0BEcY62u_Cd_/exec';
+const API = 'https://script.google.com/macros/s/AKfycbxzNSlc-SRPhPCTNsmbbIZ30aVESlyLlsAInKh_JctEJZJhdelGMS_7raEBa1Lglxr0/exec';
 
 const rupiah = value => {
   const n = Number(value) || 0;
