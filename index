@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Dashboard Keuangan Masjid Jami Al-Khaier</title>
+
+<style>
+:root {
+  --green: #123b32;
+  --green2: #1d6651;
+  --gold: #d9ad55;
+  --bg: #f3f6f4;
+  --white: #ffffff;
+  --text: #23352e;
+  --muted: #718078;
+  --border: #e5ebe7;
+  --red: #c64e4e;
+  --shadow: 0 8px 25px rgba(18,59,50,.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(120deg, #102f29, #1d6651);
+  color: white;
+  padding: 28px 18px 35px;
+  border-bottom: 4px solid var(--gold);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo {
+  width: 53px;
+  height: 53px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: rgba(255,255,255,.1);
+}
+
+h1 {
+  font-size: clamp(19px, 3vw, 27px);
+  margin: 0 0 6px;
+  letter-spacing: .2px;
+}
+
+.subtitle {
+  color: #d8e8df;
+  font-size: 13px;
+}
+
+.header-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.header-info {
+  color: #e0eee6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 1180px;
+  padding: 0 16px 35px;
+  margin: -13px auto 0;
+  position: relative;
+}
+
+.toolbar {
+  background: white;
+  border-radius: 13px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+select, button {
+  font: inherit;
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+
+select {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  min-width: 125px;
+}
+
+button {
+  border: 0;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover { background: var(--green2); }
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status.error { color: var(--red); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 21px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 19px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,.025);
+  min-width: 0;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf5f0;
+  font-size: 18px;
+}
+
+.card-value {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 750;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+  color: var(--green);
+}
+
+.card.opening .card-icon { background: #f3f0e6; }
+.card.income .card-icon { background: #e9f5ed; }
+.card.expense .card-icon { background: #faeeee; }
+.card.balance .card-icon { background: #eaf1fa; }
+.card.expense .card-value { color: var(--red); }
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.panel-heading {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--green);
+}
+
+.panel-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 850px;
+  font-size: 12px;
+}
+
+th {
+  background: #f5f8f6;
+  color: #52665c;
+  font-weight: 700;
+  text-align: right;
+  padding: 13px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1ee;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child,
+th:nth-child(2), td:nth-child(2) {
+  text-align: left;
+}
+
+tbody tr:hover { background: #f8fbf9; }
+
+tfoot td {
+  background: #f1f6f2;
+  font-weight: 750;
+  color: var(--green);
+  border-top: 1px solid var(--border);
+}
+
+.positive { color: var(--green2); }
+.negative { color: var(--red); }
+
+.empty {
+  text-align: center !important;
+  padding: 28px !important;
+  color: var(--muted);
+}
+
+.loading {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 10px 10px 25px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  header { padding: 22px 15px 29px; }
+  .logo { width: 45px; height: 45px; font-size: 24px; }
+  main { padding-left: 11px; padding-right: 11px; }
+  .toolbar { padding: 12px; }
+  .filters { width: 100%; }
+  .filters select { flex: 1; min-width: 0; }
+  .filters button { width: 100%; }
+  .cards { gap: 9px; }
+  .card { padding: 14px 12px; border-radius: 11px; }
+  .card-value { font-size: 16px; margin-top: 12px; }
+  .card-label { font-size: 11px; }
+  .panel-heading { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">🕌</div>
+      <div>
+        <h1>Dashboard Keuangan</h1>
+        <div class="subtitle">Masjid Jami Al-Khaier</div>
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="header-info">
+        <div>Informasi Laporan Keuangan Masjid</div>
+        <div id="updatedAt">Memuat informasi pembaruan...</div>
+      </div>
+      <div class="header-info" id="clock"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="toolbar">
+    <div>
+      <strong style="font-size:14px;color:#123b32">Periode Laporan</strong>
+      <div style="font-size:11px;color:#718078;margin-top:4px">
+        Pilih bulan dan tahun laporan
+      </div>
+    </div>
+
+    <div class="filters">
+      <select id="month">
+        <option value="1">Januari</option>
+        <option value="2">Februari</option>
+        <option value="3">Maret</option>
+        <option value="4">April</option>
+        <option value="5">Mei</option>
+        <option value="6">Juni</option>
+        <option value="7">Juli</option>
+        <option value="8">Agustus</option>
+        <option value="9">September</option>
+        <option value="10">Oktober</option>
+        <option value="11">November</option>
+        <option value="12">Desember</option>
+      </select>
+
+      <select id="year"></select>
+      <button id="refreshBtn" onclick="loadDashboard()">↻ Perbarui Data</button>
+    </div>
+
+    <div class="status" id="status">Menyiapkan dashboard...</div>
+  </section>
+
+  <section class="cards">
+    <div class="card opening">
+      <div class="card-top">
+        <div class="card-label">Saldo Awal</div>
+        <div class="card-icon">🏦</div>
+      </div>
+      <div class="card-value" id="opening">Rp0</div>
+    </div>
+
+    <div class="card income">
+      <div class="card-top">
+        <div class="card-label">Total Kas Masuk</div>
+        <div class="card-icon">📈</div>
+      </div>
+      <div class="card-value" id="totalIn">Rp0</div>
+    </div>
+
+    <div class="card expense">
+      <div class="card-top">
+        <div class="card-label">Total Kas Keluar</div>
+        <div class="card-icon">📉</div>
+      </div>
+      <div class="card-value" id="totalOut">Rp0</div>
+    </div>
+
+    <div class="card balance">
+      <div class="card-top">
+        <div class="card-label">Saldo Akhir</div>
+        <div class="card-icon">💰</div>
+      </div>
+      <div class="card-value" id="ending">Rp0</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Rekapitulasi Keuangan Mingguan</h2>
+        <p>Periode mingguan Jumat sampai Kamis</p>
+      </div>
+      <span style="font-size:11px;color:#718078">Minggu 1–5</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Minggu</th>
+            <th>Mulai Jumat</th>
+            <th>Infaq</th>
+            <th>Donatur</th>
+            <th>Total Masuk</th>
+            <th>Operasional</th>
+            <th>Lain-lain</th>
+            <th>Total Keluar</th>
+            <th>Saldo</th>
+          </tr>
+        </thead>
+        <tbody id="weeklyBody">
+          <tr><td colspan="9" class="loading">Memuat data rekap...</td></tr>
+        </tbody>
+        <tfoot id="weeklyFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Transaksi Terbaru</h2>
+        <p>Daftar transaksi pada bulan yang dipilih</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table style="min-width:650px">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kode Kas</th>
+            <th>Keterangan</th>
+            <th>Kas Masuk</th>
+            <th>Kas Keluar</th>
+          </tr>
+        </thead>
+        <tbody id="recentBody">
+          <tr><td colspan="5" class="loading">Memuat transaksi...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer">
+  <strong>DKM Masjid Jami Al-Khaier</strong><br>
+  Laporan Keuangan Masjid · Data diperbarui langsung dari database
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbw4TCsIArd6t-jVm7IxKsmnp2oLz9xh4Eq6XYZN9KresbzbApp4u7LU0BEcY62u_Cd_/exec';
+
+const rupiah = value => {
+  const n = Number(value) || 0;
+  return 'Rp' + new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+  }).format(n);
+};
+
+const safe = value => {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  })[char]);
+};
+
+function setStatus(message, isError = false) {
+  const el = document.getElementById('status');
+  el.textContent = message;
+  el.className = isError ? 'status error' : 'status';
+}
+
+function showNumber(id, value) {
+  document.getElementById(id).textContent = rupiah(value);
+}
+
+function formatDate(value) {
+  if (!value) return '-';
+
+  // Tanggal dari Apps Script dapat berupa string tanggal
+  const text = String(value);
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) return text;
+
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return text;
+
+  return new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta'
+  }).format(d);
+}
+
+function renderDashboard(data) {
+  const recap = data.recap || {};
+
+  showNumber('opening', recap.opening);
+  showNumber('totalIn', recap.totalIn);
+  showNumber('totalOut', recap.totalOut);
+  showNumber('ending', recap.ending);
+
+  document.getElementById('updatedAt').textContent =
+    'Data diperbarui: ' + (data.updatedAt || '-');
+
+  const weeks = Array.isArray(recap.weeks) ? recap.weeks : [];
+  const body = document.getElementById('weeklyBody');
+
+  if (!weeks.length) {
+    body.innerHTML =
+      '<tr><td colspan="9" class="empty">Belum ada data rekap untuk periode ini.</td></tr>';
+  } else {
+    body.innerHTML = weeks.map(w => `
+      <tr>
+        <td>Minggu ${safe(w.number)}</td>
+        <td>${safe(formatDate(w.friday))}</td>
+        <td>${rupiah(w.infaq)}</td>
+        <td>${rupiah(w.donatur)}</td>
+        <td class="positive">${rupiah(w.totalIn)}</td>
+        <td>${rupiah(w.operational)}</td>
+        <td>${rupiah(w.otherOut)}</td>
+        <td class="negative">${rupiah(w.totalOut)}</td>
+        <td><strong>${rupiah(w.balance)}</strong></td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('weeklyFoot').innerHTML = `
+    <tr>
+      <td colspan="4" style="text-align:left">TOTAL BULANAN</td>
+      <td>${rupiah(recap.totalIn)}</td>
+      <td colspan="2"></td>
+      <td>${rupiah(recap.totalOut)}</td>
+      <td>${rupiah(recap.ending)}</td>
+    </tr>
+  `;
+
+  const recent = Array.isArray(data.recent) ? data.recent : [];
+  const recentBody = document.getElementById('recentBody');
+
+  if (!recent.length) {
+    recentBody.innerHTML =
+      '<tr><td colspan="5" class="empty">Belum ada transaksi pada bulan ini.</td></tr>';
+  } else {
+    recentBody.innerHTML = recent.map(t => `
+      <tr>
+        <td>${safe(formatDate(t.date))}</td>
+        <td>${safe(t.code)}</td>
+        <td style="text-align:left;white-space:normal;min-width:170px">
+          ${safe(t.description)}
+        </td>
+        <td class="positive">${rupiah(t.masuk)}</td>
+        <td class="negative">${rupiah(t.keluar)}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+let requestNumber = 0;
+let requestTimeout;
+
+function loadDashboard() {
+  const month = document.getElementById('month').value;
+  const year = document.getElementById('year').value;
+  const currentRequest = ++requestNumber;
+  const btn = document.getElementById('refreshBtn');
+
+  btn.disabled = true;
+  btn.textContent = 'Memuat...';
+  setStatus('Menghubungkan ke database...');
+
+  document.getElementById('weeklyBody').innerHTML =
+    '<tr><td colspan="9" class="loading">Memuat data rekap...</td></tr>';
+
+  document.getElementById('recentBody').innerHTML =
+    '<tr><td colspan="5" class="loading">Memuat transaksi...</td></tr>';
+
+  window.dkmDashboardCallback = function(data) {
+    if (currentRequest !== requestNumber) return;
+
+    clearTimeout(requestTimeout);
+    btn.disabled = false;
+    btn.textContent = '↻ Perbarui Data';
+
+    if (!data || data.ok !== true) {
+      setStatus(
+        data && data.message ? data.message : 'Data tidak berhasil dibaca.',
+        true
+      );
+      document.getElementById('weeklyBody').innerHTML =
+        '<tr><td colspan="9" class="empty">Gagal memuat data rekap.</td></tr>';
+      document.getElementById('recentBody').innerHTML =
+        '<tr><td colspan="5" class="empty">Gagal memuat transaksi.</td></tr>';
+      return;
+    }
+
+    renderDashboard(data);
+    setStatus('Data berhasil diperbarui.');
+  };
+
+  const script = document.createElement('script');
+  script.src = API +
+    '?action=dashboard' +
+    '&month=' + encodeURIComponent(month) +
+    '&year=' + encodeURIComponent(year) +
+    '&_=' + Date.now();
+
+  script.onerror = function() {
+    if (currentRequest !== requestNumber) return;
+
+    clearTimeout(requestTimeout);
+    btn.disabled = false;
+    btn.textContent = '↻ Perbarui Data';
+    setStatus('Tidak dapat menghubungi Google Apps Script.', true);
+  };
+
+  requestTimeout = setTimeout(function() {
+    if (currentRequest !== requestNumber) return;
+
+    btn.disabled = false;
+    btn.textContent = '↻ Perbarui Data';
+    setStatus('Waktu koneksi habis. Silakan coba perbarui kembali.', true);
+  }, 20000);
+
+  document.body.appendChild(script);
+
+  // Bersihkan elemen script setelah beberapa saat
+  setTimeout(() => script.remove(), 25000);
+}
+
+function startClock() {
+  const el = document.getElementById('clock');
+
+  function tick() {
+    el.textContent = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZone: 'Asia/Jakarta'
+    }).format(new Date()) + ' WIB';
+  }
+
+  tick();
+  setInterval(tick, 1000);
+}
+
+function setupYear() {
+  const select = document.getElementById('year');
+  const currentYear = new Date().getFullYear();
+
+  // Menyediakan pilihan tahun laporan, termasuk tahun sebelumnya
+  for (let y = currentYear + 1; y >= currentYear - 5; y--) {
+    const option = document.createElement('option');
+    option.value = y;
+    option.textContent = y;
+    select.appendChild(option);
+  }
+
+  select.value = currentYear;
+}
+
+document.getElementById('month').value =
+  new Date().getMonth() + 1;
+
+setupYear();
+startClock();
+loadDashboard();
+</script>
+
+</body>
+</html>
