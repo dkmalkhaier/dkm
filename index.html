@@ -9,310 +9,513 @@
 
 <style>
 :root {
-  --green: #123b32;
-  --green2: #1d6651;
-  --gold: #d9ad55;
-  --bg: #f3f6f4;
-  --white: #ffffff;
-  --text: #23352e;
-  --muted: #718078;
-  --border: #e5ebe7;
-  --red: #c64e4e;
-  --shadow: 0 8px 25px rgba(18,59,50,.07);
+  --green:#123b32;
+  --green2:#1d6651;
+  --gold:#d9ad55;
+  --bg:#f3f6f4;
+  --white:#fff;
+  --text:#23352e;
+  --muted:#718078;
+  --border:#e5ebe7;
+  --red:#c64e4e;
+  --shadow:0 8px 25px rgba(18,59,50,.07);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
 header {
-  background: linear-gradient(120deg, #102f29, #1d6651);
-  color: white;
-  padding: 28px 18px 35px;
-  border-bottom: 4px solid var(--gold);
+  background:linear-gradient(120deg,#102f29,#1d6651);
+  color:white;
+  padding:28px 18px 35px;
+  border-bottom:4px solid var(--gold);
 }
 
 .header-inner {
-  max-width: 1180px;
-  margin: auto;
+  max-width:1180px;
+  margin:auto;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
 .logo {
-  width: 53px;
-  height: 53px;
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  background: rgba(255,255,255,.1);
+  width:53px;
+  height:53px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  background:rgba(255,255,255,.1);
 }
 
 h1 {
-  font-size: clamp(19px, 3vw, 27px);
-  margin: 0 0 6px;
-  letter-spacing: .2px;
+  font-size:clamp(19px,3vw,27px);
+  margin:0 0 6px;
+  letter-spacing:.2px;
 }
 
 .subtitle {
-  color: #d8e8df;
-  font-size: 13px;
+  color:#d8e8df;
+  font-size:13px;
 }
 
 .header-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
 }
 
 .header-info {
-  color: #e0eee6;
-  font-size: 12px;
-  line-height: 1.7;
+  color:#e0eee6;
+  font-size:12px;
+  line-height:1.7;
 }
 
 main {
-  max-width: 1180px;
-  padding: 0 16px 35px;
-  margin: -13px auto 0;
-  position: relative;
+  max-width:1180px;
+  padding:0 16px 35px;
+  margin:-13px auto 0;
+  position:relative;
 }
 
 .toolbar {
-  background: white;
-  border-radius: 13px;
-  padding: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow);
-  margin-bottom: 20px;
+  background:white;
+  border-radius:13px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
 }
 
 .filters {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
 }
 
-select, button {
-  font: inherit;
-  border-radius: 9px;
-  padding: 10px 13px;
+select,button {
+  font:inherit;
+  border-radius:9px;
+  padding:10px 13px;
 }
 
 select {
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--text);
-  min-width: 125px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--text);
+  min-width:125px;
 }
 
 button {
-  border: 0;
-  background: var(--green);
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
+  border:0;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+  font-weight:600;
 }
 
-button:hover { background: var(--green2); }
+button:hover { background:var(--green2); }
 
 button:disabled {
-  opacity: .6;
-  cursor: wait;
+  opacity:.6;
+  cursor:wait;
 }
 
 .status {
-  font-size: 12px;
-  color: var(--muted);
+  font-size:12px;
+  color:var(--muted);
 }
 
-.status.error { color: var(--red); }
+.status.error { color:var(--red); }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 21px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:21px;
 }
 
 .card {
-  background: white;
-  border-radius: 14px;
-  padding: 19px;
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(0,0,0,.025);
-  min-width: 0;
+  background:white;
+  border-radius:14px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(0,0,0,.025);
+  min-width:0;
 }
 
 .card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
 }
 
 .card-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
 }
 
 .card-icon {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #edf5f0;
-  font-size: 18px;
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#edf5f0;
+  font-size:18px;
 }
 
 .card-value {
-  font-size: clamp(17px, 2vw, 23px);
-  font-weight: 750;
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-  color: var(--green);
+  font-size:clamp(17px,2vw,23px);
+  font-weight:750;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+  color:var(--green);
 }
 
-.card.opening .card-icon { background: #f3f0e6; }
-.card.income .card-icon { background: #e9f5ed; }
-.card.expense .card-icon { background: #faeeee; }
-.card.balance .card-icon { background: #eaf1fa; }
-.card.expense .card-value { color: var(--red); }
+.card.opening .card-icon { background:#f3f0e6; }
+.card.income .card-icon { background:#e9f5ed; }
+.card.expense .card-icon { background:#faeeee; }
+.card.balance .card-icon { background:#eaf1fa; }
+.card.expense .card-value { color:var(--red); }
 
 .panel {
-  background: white;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  margin-bottom: 20px;
-  overflow: hidden;
+  background:white;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+  overflow:hidden;
 }
 
 .panel-heading {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
 .panel-heading h2 {
-  font-size: 16px;
-  margin: 0;
-  color: var(--green);
+  font-size:16px;
+  margin:0;
+  color:var(--green);
 }
 
 .panel-heading p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 11px;
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:11px;
 }
 
 .table-wrap {
-  width: 100%;
-  overflow-x: auto;
+  width:100%;
+  overflow-x:auto;
 }
 
 table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 850px;
-  font-size: 12px;
+  border-collapse:collapse;
+  width:100%;
+  min-width:850px;
+  font-size:12px;
 }
 
 th {
-  background: #f5f8f6;
-  color: #52665c;
-  font-weight: 700;
-  text-align: right;
-  padding: 13px 12px;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--border);
+  background:#f5f8f6;
+  color:#52665c;
+  font-weight:700;
+  text-align:right;
+  padding:13px 12px;
+  white-space:nowrap;
+  border-bottom:1px solid var(--border);
 }
 
 td {
-  padding: 13px 12px;
-  border-bottom: 1px solid #edf1ee;
-  text-align: right;
-  white-space: nowrap;
+  padding:13px 12px;
+  border-bottom:1px solid #edf1ee;
+  text-align:right;
+  white-space:nowrap;
 }
 
-th:first-child, td:first-child,
-th:nth-child(2), td:nth-child(2) {
-  text-align: left;
+th:first-child,td:first-child,
+th:nth-child(2),td:nth-child(2) {
+  text-align:left;
 }
 
-tbody tr:hover { background: #f8fbf9; }
+tbody tr:hover { background:#f8fbf9; }
 
 tfoot td {
-  background: #f1f6f2;
-  font-weight: 750;
-  color: var(--green);
-  border-top: 1px solid var(--border);
+  background:#f1f6f2;
+  font-weight:750;
+  color:var(--green);
+  border-top:1px solid var(--border);
 }
 
-.positive { color: var(--green2); }
-.negative { color: var(--red); }
+.positive { color:var(--green2); }
+.negative { color:var(--red); }
 
 .empty {
-  text-align: center !important;
-  padding: 28px !important;
-  color: var(--muted);
+  text-align:center!important;
+  padding:28px!important;
+  color:var(--muted);
 }
 
 .loading {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
 }
 
 .footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  padding: 10px 10px 25px;
-  line-height: 1.8;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:10px 10px 25px;
+  line-height:1.8;
 }
 
-@media (max-width: 850px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+/* TOMBOL KUNCI ADMIN */
+.admin-lock {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:900;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  font-size:22px;
+  box-shadow:0 5px 18px rgba(0,0,0,.25);
+  display:grid;
+  place-items:center;
+  padding:0;
 }
 
-@media (max-width: 480px) {
-  header { padding: 22px 15px 29px; }
-  .logo { width: 45px; height: 45px; font-size: 24px; }
-  main { padding-left: 11px; padding-right: 11px; }
-  .toolbar { padding: 12px; }
-  .filters { width: 100%; }
-  .filters select { flex: 1; min-width: 0; }
-  .filters button { width: 100%; }
-  .cards { gap: 9px; }
-  .card { padding: 14px 12px; border-radius: 11px; }
-  .card-value { font-size: 16px; margin-top: 12px; }
-  .card-label { font-size: 11px; }
-  .panel-heading { padding: 15px; }
+/* MODAL ADMIN */
+.admin-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.58);
+  padding:15px;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+}
+
+.admin-overlay.show {
+  display:flex;
+}
+
+.admin-modal {
+  background:#fff;
+  width:100%;
+  max-width:440px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+  animation:modalIn .2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.admin-modal-head {
+  background:linear-gradient(120deg,#102f29,#1d6651);
+  color:white;
+  padding:19px 21px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.admin-modal-head h3 {
+  margin:0;
+  font-size:17px;
+}
+
+.admin-modal-head p {
+  margin:5px 0 0;
+  color:#d8e8df;
+  font-size:11px;
+}
+
+.modal-close {
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  color:white;
+  width:32px;
+  height:32px;
+  padding:0;
+  border-radius:8px;
+  font-size:18px;
+}
+
+.admin-modal-body {
+  padding:21px;
+}
+
+.admin-field {
+  margin-bottom:16px;
+}
+
+.admin-field label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:7px;
+  color:#43574d;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border:1px solid #dce5df;
+  border-radius:9px;
+  font:inherit;
+  font-size:14px;
+  color:var(--text);
+  background:#fff;
+}
+
+.admin-field textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+  outline:none;
+  border-color:var(--green2);
+  box-shadow:0 0 0 3px rgba(29,102,81,.1);
+}
+
+.admin-actions {
+  display:flex;
+  gap:9px;
+  margin-top:20px;
+}
+
+.admin-actions button {
+  flex:1;
+  padding:12px;
+  border-radius:9px;
+}
+
+.admin-btn-secondary {
+  background:#edf2ee;
+  color:#43574d;
+}
+
+.admin-btn-secondary:hover {
+  background:#dfe8e1;
+}
+
+.admin-message {
+  display:none;
+  padding:11px 12px;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.admin-message.show { display:block; }
+.admin-message.error {
+  background:#fff0f0;
+  color:#a52e2e;
+}
+.admin-message.success {
+  background:#eaf6ee;
+  color:#17623e;
+}
+.admin-message.info {
+  background:#edf4fa;
+  color:#315d7d;
+}
+
+.admin-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-top:7px;
+}
+
+.admin-user-bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#f2f7f3;
+  border-radius:9px;
+  padding:10px 12px;
+  margin-bottom:17px;
+  font-size:12px;
+  color:var(--green);
+}
+
+.admin-logout {
+  background:#fff;
+  color:#a33;
+  border:1px solid #e8caca;
+  padding:7px 10px;
+  font-size:11px;
+}
+
+.admin-logout:hover {
+  background:#fff0f0;
+}
+
+@media (max-width:850px) {
+  .cards { grid-template-columns:repeat(2,1fr); }
+}
+
+@media (max-width:480px) {
+  header { padding:22px 15px 29px; }
+  .logo { width:45px;height:45px;font-size:24px; }
+  main { padding-left:11px;padding-right:11px; }
+  .toolbar { padding:12px; }
+  .filters { width:100%; }
+  .filters select { flex:1;min-width:0; }
+  .filters button { width:100%; }
+  .cards { gap:9px; }
+  .card { padding:14px 12px;border-radius:11px; }
+  .card-value { font-size:16px;margin-top:12px; }
+  .card-label { font-size:11px; }
+  .panel-heading { padding:15px; }
+  .admin-lock { right:14px;bottom:14px; }
+  .admin-modal-body { padding:17px; }
 }
 </style>
 </head>
@@ -471,13 +674,119 @@ tfoot td {
   Laporan Keuangan Masjid · Data diperbarui langsung dari database
 </div>
 
+<!-- TOMBOL KUNCI ADMIN -->
+<button class="admin-lock" onclick="openLogin()" title="Login Admin">🔒</button>
+
+<!-- MODAL LOGIN -->
+<div class="admin-overlay" id="loginOverlay">
+  <div class="admin-modal">
+    <div class="admin-modal-head">
+      <div>
+        <h3>Login Admin DKM</h3>
+        <p>Masukkan password untuk mengelola transaksi</p>
+      </div>
+      <button class="modal-close" onclick="closeLogin()">×</button>
+    </div>
+
+    <div class="admin-modal-body">
+      <div id="loginMessage" class="admin-message"></div>
+
+      <form id="loginForm">
+        <div class="admin-field">
+          <label for="loginPassword">Password Admin</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Masukkan password admin"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" class="admin-btn-secondary" onclick="closeLogin()">Batal</button>
+          <button type="submit" id="loginButton">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FORM TRANSAKSI -->
+<div class="admin-overlay" id="transactionOverlay">
+  <div class="admin-modal">
+    <div class="admin-modal-head">
+      <div>
+        <h3>Input Transaksi Keuangan</h3>
+        <p>Masjid Jami Al-Khaier</p>
+      </div>
+      <button class="modal-close" onclick="closeTransaction()">×</button>
+    </div>
+
+    <div class="admin-modal-body">
+      <div class="admin-user-bar">
+        <span>🛡️ Admin DKM aktif</span>
+        <button class="admin-logout" onclick="doLogout()">Logout</button>
+      </div>
+
+      <div id="transactionMessage" class="admin-message"></div>
+
+      <form id="transactionForm">
+        <div class="admin-field">
+          <label for="txDate">Tanggal Transaksi</label>
+          <input type="date" id="txDate" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="txType">Jenis Transaksi</label>
+          <select id="txType" required>
+            <option value="">Pilih jenis transaksi</option>
+            <option value="Kas Masuk">Kas Masuk</option>
+            <option value="Kas Keluar">Kas Keluar</option>
+          </select>
+        </div>
+
+        <div class="admin-field">
+          <label for="txCode">Kode Kas / Kategori</label>
+          <select id="txCode" required>
+            <option value="">Pilih jenis transaksi terlebih dahulu</option>
+          </select>
+        </div>
+
+        <div class="admin-field">
+          <label for="txDescription">Keterangan Tambahan</label>
+          <textarea id="txDescription" placeholder="Tuliskan keterangan transaksi (jika diperlukan)"></textarea>
+        </div>
+
+        <div class="admin-field">
+          <label for="txAmount">Jumlah Rupiah</label>
+          <input
+            type="number"
+            id="txAmount"
+            min="1"
+            step="1"
+            placeholder="Contoh: 100000"
+            required>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" class="admin-btn-secondary" onclick="closeTransaction()">Tutup</button>
+          <button type="submit" id="saveTxButton">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- IFRAME TERSEMBUNYI UNTUK KOMUNIKASI POST KE APPS SCRIPT -->
+<iframe name="dkmApiFrame" id="dkmApiFrame" style="display:none"></iframe>
+
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxWsxwUcctDrzuQgxxiEkRgLmwzVnq4F9ib-bFWAniNaimAspGIUc0BCdk3lMCWvxa6/exec';
 
 const rupiah = value => {
   const n = Number(value) || 0;
   return 'Rp' + new Intl.NumberFormat('id-ID', {
-    maximumFractionDigits: 0
+    maximumFractionDigits:0
   }).format(n);
 };
 
@@ -491,57 +800,55 @@ const safe = value => {
   })[char]);
 };
 
-function setStatus(message, isError = false) {
-  const el = document.getElementById('status');
-  el.textContent = message;
-  el.className = isError ? 'status error' : 'status';
+function setStatus(message,isError=false) {
+  const el=document.getElementById('status');
+  el.textContent=message;
+  el.className=isError?'status error':'status';
 }
 
-function showNumber(id, value) {
-  document.getElementById(id).textContent = rupiah(value);
+function showNumber(id,value) {
+  document.getElementById(id).textContent=rupiah(value);
 }
 
 function formatDate(value) {
   if (!value) return '-';
 
-  // Tanggal dari Apps Script dapat berupa string tanggal
-  const text = String(value);
+  const text=String(value);
   if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) return text;
 
-  const d = new Date(value);
+  const d=new Date(value);
   if (isNaN(d.getTime())) return text;
 
-  return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: 'Asia/Jakarta'
+  return new Intl.DateTimeFormat('id-ID',{
+    day:'2-digit',
+    month:'2-digit',
+    year:'numeric',
+    timeZone:'Asia/Jakarta'
   }).format(d);
 }
 
-
 function renderDashboard(data) {
-  const recap = data.recap || {};
+  const recap=data.recap||{};
 
-  showNumber('opening', recap.opening);
-  showNumber('totalIn', recap.totalIn);
-  showNumber('totalOut', recap.totalOut);
-  showNumber('ending', recap.ending);
+  showNumber('opening',recap.opening);
+  showNumber('totalIn',recap.totalIn);
+  showNumber('totalOut',recap.totalOut);
+  showNumber('ending',recap.ending);
 
-  document.getElementById('updatedAt').textContent =
-    'Data diperbarui: ' + (data.updatedAt || '-');
+  document.getElementById('updatedAt').textContent=
+    'Data diperbarui: '+(data.updatedAt||'-');
 
-  const weeks = Array.isArray(recap.weeks) ? recap.weeks : [];
-  const body = document.getElementById('weeklyBody');
+  const weeks=Array.isArray(recap.weeks)?recap.weeks:[];
+  const body=document.getElementById('weeklyBody');
 
   if (!weeks.length) {
-    body.innerHTML =
+    body.innerHTML=
       '<tr><td colspan="9" class="empty">Belum ada data rekap untuk periode ini.</td></tr>';
   } else {
-    body.innerHTML = weeks.map(w => {
-      const totalIn = Number(w.infaq || 0) + Number(w.donatur || 0);
-      const totalOut = Number(w.operational || 0) + Number(w.otherOut || 0);
-      const balance = totalIn - totalOut;
+    body.innerHTML=weeks.map(w=>{
+      const totalIn=Number(w.infaq||0)+Number(w.donatur||0);
+      const totalOut=Number(w.operational||0)+Number(w.otherOut||0);
+      const balance=totalIn-totalOut;
 
       return `
         <tr>
@@ -559,7 +866,7 @@ function renderDashboard(data) {
     }).join('');
   }
 
-  document.getElementById('weeklyFoot').innerHTML = `
+  document.getElementById('weeklyFoot').innerHTML=`
     <tr>
       <td colspan="4" style="text-align:left">TOTAL BULANAN</td>
       <td>${rupiah(recap.totalIn)}</td>
@@ -569,14 +876,14 @@ function renderDashboard(data) {
     </tr>
   `;
 
-  const recent = Array.isArray(data.recent) ? data.recent : [];
-  const recentBody = document.getElementById('recentBody');
+  const recent=Array.isArray(data.recent)?data.recent:[];
+  const recentBody=document.getElementById('recentBody');
 
   if (!recent.length) {
-    recentBody.innerHTML =
+    recentBody.innerHTML=
       '<tr><td colspan="5" class="empty">Belum ada transaksi pada bulan ini.</td></tr>';
   } else {
-    recentBody.innerHTML = recent.map(t => `
+    recentBody.innerHTML=recent.map(t=>`
       <tr>
         <td>${safe(formatDate(t.date))}</td>
         <td>${safe(t.code)}</td>
@@ -590,40 +897,37 @@ function renderDashboard(data) {
   }
 }
 
-let requestNumber = 0;
+let requestNumber=0;
 let requestTimeout;
 
 function loadDashboard() {
-  const month = document.getElementById('month').value;
-  const year = document.getElementById('year').value;
-  const currentRequest = ++requestNumber;
-  const btn = document.getElementById('refreshBtn');
+  const month=document.getElementById('month').value;
+  const year=document.getElementById('year').value;
+  const currentRequest=++requestNumber;
+  const btn=document.getElementById('refreshBtn');
 
-  btn.disabled = true;
-  btn.textContent = 'Memuat...';
+  btn.disabled=true;
+  btn.textContent='Memuat...';
   setStatus('Menghubungkan ke database...');
 
-  document.getElementById('weeklyBody').innerHTML =
+  document.getElementById('weeklyBody').innerHTML=
     '<tr><td colspan="9" class="loading">Memuat data rekap...</td></tr>';
 
-  document.getElementById('recentBody').innerHTML =
+  document.getElementById('recentBody').innerHTML=
     '<tr><td colspan="5" class="loading">Memuat transaksi...</td></tr>';
 
-  window.dkmDashboardCallback = function(data) {
-    if (currentRequest !== requestNumber) return;
+  window.dkmDashboardCallback=function(data) {
+    if (currentRequest!==requestNumber) return;
 
     clearTimeout(requestTimeout);
-    btn.disabled = false;
-    btn.textContent = '↻ Perbarui Data';
+    btn.disabled=false;
+    btn.textContent='↻ Perbarui Data';
 
-    if (!data || data.ok !== true) {
-      setStatus(
-        data && data.message ? data.message : 'Data tidak berhasil dibaca.',
-        true
-      );
-      document.getElementById('weeklyBody').innerHTML =
+    if (!data||data.ok!==true) {
+      setStatus(data&&data.message?data.message:'Data tidak berhasil dibaca.',true);
+      document.getElementById('weeklyBody').innerHTML=
         '<tr><td colspan="9" class="empty">Gagal memuat data rekap.</td></tr>';
-      document.getElementById('recentBody').innerHTML =
+      document.getElementById('recentBody').innerHTML=
         '<tr><td colspan="5" class="empty">Gagal memuat transaksi.</td></tr>';
       return;
     }
@@ -632,73 +936,404 @@ function loadDashboard() {
     setStatus('Data berhasil diperbarui.');
   };
 
-  const script = document.createElement('script');
-  script.src = API +
-    '?action=dashboard' +
-    '&month=' + encodeURIComponent(month) +
-    '&year=' + encodeURIComponent(year) +
-    '&_=' + Date.now();
+  const script=document.createElement('script');
+  script.src=API+
+    '?action=dashboard'+
+    '&month='+encodeURIComponent(month)+
+    '&year='+encodeURIComponent(year)+
+    '&_='+Date.now();
 
-  script.onerror = function() {
-    if (currentRequest !== requestNumber) return;
+  script.onerror=function() {
+    if (currentRequest!==requestNumber) return;
 
     clearTimeout(requestTimeout);
-    btn.disabled = false;
-    btn.textContent = '↻ Perbarui Data';
-    setStatus('Tidak dapat menghubungi Google Apps Script.', true);
+    btn.disabled=false;
+    btn.textContent='↻ Perbarui Data';
+    setStatus('Tidak dapat menghubungi Google Apps Script.',true);
   };
 
-  requestTimeout = setTimeout(function() {
-    if (currentRequest !== requestNumber) return;
+  requestTimeout=setTimeout(function() {
+    if (currentRequest!==requestNumber) return;
 
-    btn.disabled = false;
-    btn.textContent = '↻ Perbarui Data';
-    setStatus('Waktu koneksi habis. Silakan coba perbarui kembali.', true);
-  }, 20000);
+    btn.disabled=false;
+    btn.textContent='↻ Perbarui Data';
+    setStatus('Waktu koneksi habis. Silakan coba perbarui kembali.',true);
+  },20000);
 
   document.body.appendChild(script);
-
-  // Bersihkan elemen script setelah beberapa saat
-  setTimeout(() => script.remove(), 25000);
+  setTimeout(()=>script.remove(),25000);
 }
 
 function startClock() {
-  const el = document.getElementById('clock');
+  const el=document.getElementById('clock');
 
   function tick() {
-    el.textContent = new Intl.DateTimeFormat('id-ID', {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      timeZone: 'Asia/Jakarta'
-    }).format(new Date()) + ' WIB';
+    el.textContent=new Intl.DateTimeFormat('id-ID',{
+      weekday:'long',
+      day:'2-digit',
+      month:'long',
+      year:'numeric',
+      hour:'2-digit',
+      minute:'2-digit',
+      second:'2-digit',
+      timeZone:'Asia/Jakarta'
+    }).format(new Date())+' WIB';
   }
 
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick,1000);
 }
 
 function setupYear() {
-  const select = document.getElementById('year');
-  const currentYear = new Date().getFullYear();
+  const select=document.getElementById('year');
+  const currentYear=new Date().getFullYear();
 
-  // Menyediakan pilihan tahun laporan, termasuk tahun sebelumnya
-  for (let y = currentYear + 1; y >= currentYear - 5; y--) {
-    const option = document.createElement('option');
-    option.value = y;
-    option.textContent = y;
+  for (let y=currentYear+1;y>=currentYear-5;y--) {
+    const option=document.createElement('option');
+    option.value=y;
+    option.textContent=y;
     select.appendChild(option);
   }
 
-  select.value = currentYear;
+  select.value=currentYear;
 }
 
-document.getElementById('month').value =
-  new Date().getMonth() + 1;
+/* =========================================
+   KOMUNIKASI FORM GITHUB KE APPS SCRIPT
+   Menggunakan POST melalui iframe tersembunyi
+========================================= */
+
+let apiRequestCounter=0;
+let sessionToken='';
+let masterCodes=[];
+let pendingApiRequests={};
+
+function apiPost(action,fields={}) {
+  return new Promise((resolve,reject)=>{
+    const requestId='dkm_'+Date.now()+'_'+(++apiRequestCounter);
+
+    const form=document.createElement('form');
+    form.method='POST';
+    form.action=API;
+    form.target='dkmApiFrame';
+    form.style.display='none';
+
+    const values={
+      action:action,
+      requestId:requestId,
+      ...fields
+    };
+
+    Object.keys(values).forEach(key=>{
+      const input=document.createElement('input');
+      input.type='hidden';
+      input.name=key;
+      input.value=String(values[key]??'');
+      form.appendChild(input);
+    });
+
+    const timeout=setTimeout(()=>{
+      delete pendingApiRequests[requestId];
+      form.remove();
+      reject(new Error('Waktu koneksi habis. Periksa deployment Apps Script.'));
+    },30000);
+
+    pendingApiRequests[requestId]={
+      resolve:result=>{
+        clearTimeout(timeout);
+        form.remove();
+        resolve(result);
+      },
+      reject:error=>{
+        clearTimeout(timeout);
+        form.remove();
+        reject(error);
+      }
+    };
+
+    document.body.appendChild(form);
+    form.submit();
+  });
+}
+
+/* Menerima jawaban dari Apps Script */
+window.addEventListener('message',function(event) {
+  const message=event.data;
+
+  if (!message||message.channel!=='DKM_ADMIN_API') return;
+  if (!message.requestId) return;
+
+  const pending=pendingApiRequests[message.requestId];
+  if (!pending) return;
+
+  delete pendingApiRequests[message.requestId];
+  pending.resolve(message.result||{
+    ok:false,
+    message:'Jawaban server tidak valid.'
+  });
+});
+
+/* =========================================
+   LOGIN ADMIN
+========================================= */
+
+function showAdminMessage(id,message,type='info') {
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.className='admin-message show '+type;
+}
+
+function hideAdminMessage(id) {
+  const el=document.getElementById(id);
+  el.textContent='';
+  el.className='admin-message';
+}
+
+function openLogin() {
+  hideAdminMessage('loginMessage');
+  document.getElementById('loginPassword').value='';
+  document.getElementById('loginOverlay').classList.add('show');
+  setTimeout(()=>document.getElementById('loginPassword').focus(),100);
+}
+
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('show');
+}
+
+document.getElementById('loginForm').addEventListener('submit',async function(event) {
+  event.preventDefault();
+
+  const password=document.getElementById('loginPassword').value;
+  const button=document.getElementById('loginButton');
+
+  if (!password) {
+    showAdminMessage('loginMessage','Password harus diisi.','error');
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent='Memeriksa...';
+  hideAdminMessage('loginMessage');
+
+  try {
+    const result=await apiPost('login',{password:password});
+
+    if (!result||result.ok!==true||!result.token) {
+      showAdminMessage(
+        'loginMessage',
+        result&&result.message?result.message:'Login gagal. Periksa password.',
+        'error'
+      );
+      return;
+    }
+
+    sessionToken=result.token;
+
+    await loadMasterCodes();
+
+    closeLogin();
+    openTransaction();
+
+  } catch(error) {
+    showAdminMessage('loginMessage',error.message||'Gagal menghubungi server.','error');
+  } finally {
+    button.disabled=false;
+    button.textContent='Masuk';
+  }
+});
+
+/* =========================================
+   AMBIL KODE KAS DARI SHEET KODE KAS
+========================================= */
+
+async function loadMasterCodes() {
+  const result=await apiPost('getCodes',{
+    token:sessionToken
+  });
+
+  if (!result||result.ok!==true) {
+    sessionToken='';
+    throw new Error(result&&result.message?result.message:'Gagal mengambil daftar kode kas.');
+  }
+
+  masterCodes=Array.isArray(result.codes)?result.codes:[];
+  return masterCodes;
+}
+
+/* =========================================
+   FORM TRANSAKSI
+========================================= */
+
+function todayJakarta() {
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Jakarta',
+    year:'numeric',
+    month:'2-digit',
+    day:'2-digit'
+  }).formatToParts(new Date());
+
+  const get=type=>parts.find(p=>p.type===type).value;
+
+  return get('year')+'-'+get('month')+'-'+get('day');
+}
+
+function openTransaction() {
+  hideAdminMessage('transactionMessage');
+  document.getElementById('txDate').value=todayJakarta();
+  document.getElementById('txType').value='';
+  document.getElementById('txDescription').value='';
+  document.getElementById('txAmount').value='';
+
+  document.getElementById('txCode').innerHTML=
+    '<option value="">Pilih jenis transaksi terlebih dahulu</option>';
+
+  document.getElementById('transactionOverlay').classList.add('show');
+}
+
+function closeTransaction() {
+  document.getElementById('transactionOverlay').classList.remove('show');
+}
+
+document.getElementById('txType').addEventListener('change',function() {
+  const selectedType=this.value;
+  const codeSelect=document.getElementById('txCode');
+
+  codeSelect.innerHTML='';
+
+  if (!selectedType) {
+    codeSelect.innerHTML=
+      '<option value="">Pilih jenis transaksi terlebih dahulu</option>';
+    return;
+  }
+
+  const filtered=masterCodes.filter(item=>
+    String(item.type||'').trim().toLowerCase()===
+    selectedType.trim().toLowerCase()
+  );
+
+  if (!filtered.length) {
+    codeSelect.innerHTML=
+      '<option value="">Kode kas untuk jenis ini tidak ditemukan</option>';
+    return;
+  }
+
+  codeSelect.innerHTML=
+    '<option value="">Pilih kode kas</option>'+
+    filtered.map(item=>{
+      const code=safe(item.code);
+      const category=safe(item.category);
+      return `<option value="${code}">${code} — ${category}</option>`;
+    }).join('');
+});
+
+/* =========================================
+   SIMPAN TRANSAKSI
+========================================= */
+
+document.getElementById('transactionForm').addEventListener('submit',async function(event) {
+  event.preventDefault();
+
+  const date=document.getElementById('txDate').value;
+  const type=document.getElementById('txType').value;
+  const code=document.getElementById('txCode').value;
+  const description=document.getElementById('txDescription').value.trim();
+  const amount=Number(document.getElementById('txAmount').value);
+
+  if (!date||!type||!code||!amount||amount<=0) {
+    showAdminMessage('transactionMessage','Lengkapi tanggal, jenis, kode kas, dan jumlah transaksi.','error');
+    return;
+  }
+
+  const button=document.getElementById('saveTxButton');
+  button.disabled=true;
+  button.textContent='Menyimpan...';
+  hideAdminMessage('transactionMessage');
+
+  const data={
+    date:date,
+    type:type,
+    code:code,
+    description:description,
+    amount:amount
+  };
+
+  try {
+    const result=await apiPost('save',{
+      token:sessionToken,
+      data:JSON.stringify(data)
+    });
+
+    if (!result||result.ok!==true) {
+      showAdminMessage(
+        'transactionMessage',
+        result&&result.message?result.message:'Transaksi gagal disimpan.',
+        'error'
+      );
+      return;
+    }
+
+    showAdminMessage(
+      'transactionMessage',
+      result.message||'Transaksi berhasil disimpan.',
+      'success'
+    );
+
+    document.getElementById('txDescription').value='';
+    document.getElementById('txAmount').value='';
+
+    /* Perbarui dashboard setelah transaksi berhasil */
+    setTimeout(()=>{
+      closeTransaction();
+      loadDashboard();
+    },1000);
+
+  } catch(error) {
+    showAdminMessage(
+      'transactionMessage',
+      error.message||'Tidak dapat menghubungi server.',
+      'error'
+    );
+  } finally {
+    button.disabled=false;
+    button.textContent='Simpan Transaksi';
+  }
+});
+
+/* =========================================
+   LOGOUT ADMIN
+========================================= */
+
+async function doLogout() {
+  const oldToken=sessionToken;
+
+  sessionToken='';
+  masterCodes=[];
+  closeTransaction();
+
+  if (oldToken) {
+    try {
+      await apiPost('logout',{token:oldToken});
+    } catch(error) {
+      /* Token lokal sudah dihapus; sesi server akan kedaluwarsa sendiri. */
+    }
+  }
+}
+
+/* Tutup modal jika area gelap diklik */
+document.getElementById('loginOverlay').addEventListener('click',function(event) {
+  if (event.target===this) closeLogin();
+});
+
+document.getElementById('transactionOverlay').addEventListener('click',function(event) {
+  if (event.target===this) closeTransaction();
+});
+
+/* =========================================
+   MULAI DASHBOARD
+========================================= */
+
+document.getElementById('month').value=
+  new Date().getMonth()+1;
 
 setupYear();
 startClock();
