@@ -781,7 +781,7 @@ tfoot td {
 <iframe name="dkmApiFrame" id="dkmApiFrame" style="display:none"></iframe>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbzXm1GzAoNmvvDE0Y9cdkuqEszX7si4WVYwq_4ZIB05aZd2iIogpTUevpHQE6_mGBsV/exec';
+const API = 'https://script.google.com/macros/s/AKfycbzn1GNnI2TKEm0cRPLRaxhhv-jnAtbhqSEo7m8Su6mPTwgSkXN1oDqJst3mcHOUOt7L/exec';
 
 const rupiah = value => {
   const n = Number(value) || 0;
@@ -1096,10 +1096,8 @@ function hideAdminMessage(id) {
 }
 
 function openLogin() {
-  hideAdminMessage('loginMessage');
-  document.getElementById('loginPassword').value='';
-  document.getElementById('loginOverlay').classList.add('show');
-  setTimeout(()=>document.getElementById('loginPassword').focus(),100);
+  const adminUrl = API + '?page=admin';
+  window.open(adminUrl, '_blank');
 }
 
 function closeLogin() {
