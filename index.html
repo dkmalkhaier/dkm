@@ -472,7 +472,7 @@ tfoot td {
 </div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbwYPEO1HpZ_cdIC5_lEmcsEn2sCJTEUhw16FkFlVaehDPE0uUksy04obLUbuc9m1Z85/exec';
+const API = 'https://script.google.com/macros/s/AKfycbxvNwUDDEYSPCej33eI-dIqebT6RBnFsUuuuPoMaGef-C8oKvHhARTbbfzANaXI3loC/exec';
 
 const rupiah = value => {
   const n = Number(value) || 0;
@@ -519,6 +519,7 @@ function formatDate(value) {
   }).format(d);
 }
 
+
 function renderDashboard(data) {
   const recap = data.recap || {};
 
@@ -537,22 +538,25 @@ function renderDashboard(data) {
     body.innerHTML =
       '<tr><td colspan="9" class="empty">Belum ada data rekap untuk periode ini.</td></tr>';
   } else {
-    body.innerHTML = weeks.map(w => `
-      <tr>
-        <td>Minggu ${safe(w.number)}</td>
-        <td>${safe(formatDate(w.friday))}</td>
-        <td>${rupiah(w.infaq)}</td>
-        <td>${rupiah(w.donatur)}</td>
-        <td class="positive">${rupiah(w.totalIn)}</td>
-        <td>${rupiah(w.operational)}</td>
-        <td>${rupiah(w.otherOut)}</td>
-        <td class="negative">${rupiah(w.totalOut)}</td>
-        <td><strong>${rupiah(
-  (Number(w.totalIn) || 0) -
-  (Number(w.totalOut) || 0)
-)}</strong></td>
-      </tr>
-    `).join('');
+    body.innerHTML = weeks.map(w => {
+      const totalIn = Number(w.infaq || 0) + Number(w.donatur || 0);
+      const totalOut = Number(w.operational || 0) + Number(w.otherOut || 0);
+      const balance = totalIn - totalOut;
+
+      return `
+        <tr>
+          <td>Minggu ${safe(w.number)}</td>
+          <td>${safe(formatDate(w.friday))}</td>
+          <td>${rupiah(w.infaq)}</td>
+          <td>${rupiah(w.donatur)}</td>
+          <td class="positive">${rupiah(totalIn)}</td>
+          <td>${rupiah(w.operational)}</td>
+          <td>${rupiah(w.otherOut)}</td>
+          <td class="negative">${rupiah(totalOut)}</td>
+          <td><strong>${rupiah(balance)}</strong></td>
+        </tr>
+      `;
+    }).join('');
   }
 
   document.getElementById('weeklyFoot').innerHTML = `
